@@ -1,0 +1,38 @@
+export {};
+
+declare global {
+  interface ZohoCRM {
+    API: {
+      getRecord: (params: { Entity: string; RecordID: string }) => Promise<any>;
+      searchRecords: (params: { Entity: string; Type: string; Query: string }) => Promise<any>;
+      insertRecord: (params: { Entity: string; APIData: any }) => Promise<any>;
+      getOrgVariable: (params: string) => Promise<any>;
+    };
+    CONFIG: {
+      getOrgInfo: () => Promise<any>;
+    };
+    META: {
+      getFields: (params: { Entity: string }) => Promise<any>;
+    };
+    HTTP: {
+      post: (params: any) => Promise<any>;
+      get: (params: any) => Promise<any>;
+      delete: (params: any) => Promise<any>;
+    };
+  }
+
+  interface Zoho {
+    embeddedApp: {
+      on: (event: string, callback: (data: any) => void) => void;
+      init: () => Promise<void>;
+    };
+    CRM: ZohoCRM;
+  }
+
+  interface Window {
+    ZOHO: Zoho;
+  }
+
+  // Дозволяємо використовувати ZOHO як глобальну змінну (без window.)
+  var ZOHO: Zoho;
+}
